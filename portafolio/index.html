@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: #E5E7EB; /* text-gray-200 */
+        }
+        .grain-overlay::after {
+            content: "";
+            position: fixed; /* Use fixed to cover viewport */
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            pointer-events: none;
+            background-image: url('data:image/svg+xml,%3Csvg width="100" height="100" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)"/%3E%3C/svg%3E');
+            animation: grain-move 8s steps(10, end) infinite;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        @keyframes grain-move {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -10%); }
+            20% { transform: translate(-15%, 5%); }
+            30% { transform: translate(7%, -25%); }
+            40% { transform: translate(-5%, 25%); }
+            50% { transform: translate(-15%, 10%); }
+            60% { transform: translate(15%, 0%); }
+            70% { transform: translate(0%, 15%); }
+            80% { transform: translate(3%, 35%); }
+            90% { transform: translate(-10%, 10%); }
+        }
+        .animated-section {
+            opacity: 0;
+            transform: translateY(2.5rem);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .animated-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .skill-bar-inner {
+            transition: width 1s ease-out;
+        }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="min-h-screen relative overflow-x-hidden isolate">
+    <!-- Grainy Background -->
+    <div class="grain-overlay fixed top-0 left-0 w-full h-full -z-20 overflow-hidden">
+        <div 
+            class="absolute inset-0"
+            style="background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 60%);">
+        </div>
+    </div>
+
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+      <div class="container mx-auto px-6 md:px-12 lg:px-20 flex items-center justify-between h-20">
+        <a href="#home" class="text-red-600 hover:text-red-500 transition-colors">
+          <img src="Logo.svg" alt="Logo" class="h-24 w-auto" />
+        </a>
+        <div class="flex items-center">
+            <nav id="desktop-nav" class="hidden md:flex items-center space-x-8">
+                <a href="#home" data-i18n-key="nav.home" class="text-gray-300 hover:text-red-600 font-medium transition-colors duration-300">HOME</a>
+                <a href="#about" data-i18n-key="nav.about" class="text-gray-300 hover:text-red-600 font-medium transition-colors duration-300">ABOUT</a>
+                <a href="#projects" data-i18n-key="nav.projects" class="text-gray-300 hover:text-red-600 font-medium transition-colors duration-300">PROJECTS</a>
+                <a href="#contact" data-i18n-key="nav.contact" class="text-gray-300 hover:text-red-600 font-medium transition-colors duration-300">CONTACT</a>
+            </nav>
+            <button id="lang-toggle-desktop" class="hidden md:flex ml-8 bg-gray-800/50 border border-red-600/50 text-gray-200 py-1 px-3 rounded-md text-sm font-semibold hover:bg-red-600/50 transition-colors duration-300">
+                EN
+            </button>
+            <button id="mobile-menu-toggle" class="md:hidden text-gray-300 ml-4">
+                <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-black/90 backdrop-blur-sm">
+        <nav class="flex flex-col items-center space-y-4 py-4">
+             <a href="#home" data-i18n-key="nav.home" class="text-gray-300 hover:text-red-600 font-medium transition-colors duration-300 py-2">HOME</a>
+             <a href="#about" data-i18n-key="nav.about" class="text-gray-300 hover:text-red-600 font-medium transition-colors duration-300 py-2">ABOUT</a>
+             <a href="#projects" data-i18n-key="nav.projects" class="text-gray-300 hover:text-red-600 font-medium transition-colors duration-300 py-2">PROJECTS</a>
+             <a href="#contact" data-i18n-key="nav.contact" class="text-gray-300 hover:text-red-600 font-medium transition-colors duration-300 py-2">CONTACT</a>
+             <button id="lang-toggle-mobile" class="bg-gray-800/50 border border-red-600/50 text-gray-200 py-2 px-5 rounded-full text-md font-medium mt-4">
+                <span data-i18n-key="toggleLanguage"></span>
+             </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container mx-auto px-6 md:px-12 lg:px-20">
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center pt-20">
+            <div class="container mx-auto flex flex-col-reverse lg:flex-row items-center justify-between gap-12">
+                <div class="text-center lg:text-left lg:w-3/5 animated-section">
+                    <h1 data-i18n-key="hero.name" class="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight">
+                        Hi, I'm Santiago
+                    </h1>
+                    <h2 data-i18n-key="hero.title" class="text-2xl md:text-3xl text-gray-400 mt-4">
+                        Multimedia Producer
+                    </h2>
+                    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6">
+                        <a href="#projects" data-i18n-key="hero.button" class="bg-red-600 text-white font-bold py-3 px-8 rounded-md hover:bg-red-700 transition-all duration-300 text-lg cursor-pointer">
+                            View My Work
+                        </a>
+                    </div>
+                </div>
+
+                            <div class="lg:w-2/5 flex justify-center animated-section">
+                                <div class="relative w-64 h-64 md:w-80 md:h-80">
+                                    <div class="absolute inset-0 bg-red-600/50 rounded-full blur-3xl animate-pulse"></div>
+                                    <img src="assets/1000289316.jpg" 
+                                    alt="Profile Logo" class="relative w-full h-full object-cover object-center rounded-full bg-black/50 border-4 border-black/50 shadow-2xl" />
+                                </div>
+                            </div>
+            </div>
+        </section>
+
+        <!-- About / Skills Section -->
+        <section id="about" class="py-24">
+          <div class="animated-section">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+                <div>
+                    <h2 data-i18n-key="skills.technical" class="text-4xl font-bold mb-8 text-white flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-red-600"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"></path></svg>
+                        Technical Skills
+                    </h2>
+                    <!-- Skill Bars -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2"><div class="flex items-center gap-3"><span class="text-red-500"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.07a2.25 2.25 0 01-2.25 2.25H5.99a2.25 2.25 0 01-2.25-2.25v-4.07a2.25 2.25 0 012.25-2.25h12.02a2.25 2.25 0 012.25 2.25z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"></path></svg></span><span class="text-gray-300 text-lg">Adobe Premiere</span></div></div>
+                        <div class="bg-gray-800 rounded-full h-2.5 overflow-hidden"><div class="skill-bar-inner bg-red-600 h-2.5 rounded-full" data-level="90" style="width: 0%;"></div></div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2"><div class="flex items-center gap-3"><span class="text-red-500"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.07a2.25 2.25 0 01-2.25 2.25H5.99a2.25 2.25 0 01-2.25-2.25v-4.07a2.25 2.25 0 012.25-2.25h12.02a2.25 2.25 0 012.25 2.25z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"></path></svg></span><span class="text-gray-300 text-lg">Blender</span></div></div>
+                        <div class="bg-gray-800 rounded-full h-2.5 overflow-hidden"><div class="skill-bar-inner bg-red-600 h-2.5 rounded-full" data-level="75" style="width: 0%;"></div></div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2"><div class="flex items-center gap-3"><span class="text-red-500"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.07a2.25 2.25 0 01-2.25 2.25H5.99a2.25 2.25 0 01-2.25-2.25v-4.07a2.25 2.25 0 012.25-2.25h12.02a2.25 2.25 0 012.25 2.25z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"></path></svg></span><span class="text-gray-300 text-lg">Photoshop</span></div></div>
+                        <div class="bg-gray-800 rounded-full h-2.5 overflow-hidden"><div class="skill-bar-inner bg-red-600 h-2.5 rounded-full" data-level="85" style="width: 0%;"></div></div>
+                    </div>
+                </div>
+                <div>
+                     <h2 data-i18n-key="skills.languages" class="text-4xl font-bold mb-8 text-white opacity-0 md:opacity-100 flex items-center gap-3">
+                        <span class="w-8 h-8"></span> Languages
+                    </h2>
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2"><div class="flex items-center gap-3"><span class="text-red-500"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 006-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802"></path></svg></span><span data-i18n-key="skills.languageName" class="text-gray-300 text-lg">English B2</span></div></div>
+                        <div class="bg-gray-800 rounded-full h-2.5 overflow-hidden"><div class="skill-bar-inner bg-red-600 h-2.5 rounded-full" data-level="80" style="width: 0%;"></div></div>
+                    </div>
+                </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="py-24">
+            <div class="animated-section">
+                <h2 data-i18n-key="experience.title" class="text-4xl font-bold mb-12 text-center text-white flex items-center justify-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-red-600"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.07a2.25 2.25 0 01-2.25 2.25H5.99a2.25 2.25 0 01-2.25-2.25v-4.07a2.25 2.25 0 012.25-2.25h12.02a2.25 2.25 0 012.25 2.25z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"></path></svg> Experience
+                </h2>
+                <div id="experience-timeline" class="relative max-w-2xl mx-auto">
+                    <!-- Experience items will be injected by JS -->
+                </div>
+            </div>
+</section>
+
+        <!-- Education & Strengths -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 my-32">
+            <!-- Education -->
+            <div class="animated-section">
+                <h2 data-i18n-key="education.title" class="text-3xl font-bold mb-8 text-white flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-red-600"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M12 12.75a.75.75 0 100-1.5.75.75 0 000 1.5z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 15a.75.75 0 100-1.5.75.75 0 000 1.5z"></path></svg>
+                    Education
+                </h2>
+                <div id="education-list" class="relative pl-6 border-l-2 border-red-600/30">
+                   <!-- Education items will be injected by JS -->
+                </div>
+            </div>
+            <!-- Strengths -->
+            <div class="animated-section">
+                <h2 data-i18n-key="strengths.title" class="text-3xl font-bold mb-8 text-white flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-red-600"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.562L16.25 21.75l-.648-1.188a2.25 2.25 0 01-1.47-1.47L12.964 18l1.188-.648a2.25 2.25 0 011.47-1.47L16.25 15l.648 1.188a2.25 2.25 0 011.47 1.47L19.536 18l-1.188.648a2.25 2.25 0 01-1.47 1.47z"></path></svg>
+                    Personal Strengths
+                </h2>
+                <div id="strengths-list" class="flex flex-wrap gap-3">
+                   <!-- Strengths items will be injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24">
+            <div class="animated-section">
+                <h2 data-i18n-key="projects.title" class="text-4xl font-bold mb-12 text-center text-white flex items-center justify-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-red-600"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"></path></svg>
+                    Projects
+                </h2>
+                <div id="project-filters" class="flex justify-center flex-wrap gap-4 mb-12">
+                    <button data-filter="All" data-i18n-key="projects.categories.all" class="filter-btn py-2 px-6 rounded-full font-semibold transition-all duration-300 bg-red-600 text-white">All</button>
+                    <button data-filter="3D" data-i18n-key="projects.categories.3d" class="filter-btn py-2 px-6 rounded-full font-semibold transition-all duration-300 bg-gray-800 text-gray-300 hover:bg-gray-700">3D</button>
+                    <button data-filter="Photography" data-i18n-key="projects.categories.photography" class="filter-btn py-2 px-6 rounded-full font-semibold transition-all duration-300 bg-gray-800 text-gray-300 hover:bg-gray-700">Photography</button>
+                    <button data-filter="Production" data-i18n-key="projects.categories.production" class="filter-btn py-2 px-6 rounded-full font-semibold transition-all duration-300 bg-gray-800 text-gray-300 hover:bg-gray-700">Production</button>
+                    <button data-filter="Design" data-i18n-key="projects.categories.design" class="filter-btn py-2 px-6 rounded-full font-semibold transition-all duration-300 bg-gray-800 text-gray-300 hover:bg-gray-700">Design</button>
+                </div>
+                <div id="project-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project items will be injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24">
+            <div class="animated-section">
+                <div class="text-center max-w-2xl mx-auto">
+                    <h2 data-i18n-key="contact.title" class="text-4xl font-bold text-white mb-4">I would love to hear from you.</h2>
+                    <p data-i18n-key="contact.subtitle" class="text-gray-400 mb-8 text-lg">Feel free to reach out.</p>
+                    <a data-i18n-key="contact.email" data-i18n-target="href:mailto:" href="mailto:contact@example.com" class="text-red-500 text-2xl font-semibold hover:text-red-400 transition-colors">contact@example.com</a>
+                </div>
+                <form id="contact-form" class="mt-12 max-w-xl mx-auto space-y-6">
+                    <input type="text" name="name" placeholder="Your Name" required data-i18n-key="contact.form.name" data-i18n-target="placeholder" class="w-full bg-gray-900/50 border border-gray-700 rounded-md py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-600 transition-all" />
+                    <input type="email" name="email" placeholder="Your Email" required data-i18n-key="contact.form.email" data-i18n-target="placeholder" class="w-full bg-gray-900/50 border border-gray-700 rounded-md py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-600 transition-all" />
+                    <textarea name="message" placeholder="Your Message" rows="5" required data-i18n-key="contact.form.message" data-i18n-target="placeholder" class="w-full bg-gray-900/50 border border-gray-700 rounded-md py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-600 transition-all"></textarea>
+                    <div class="text-center">
+                        <button type="submit" data-i18n-key="contact.form.submit" class="bg-red-600 text-white font-bold py-3 px-10 rounded-md hover:bg-red-700 transition-all duration-300 text-lg">Send</button>
+                    </div>
+                    <p id="form-success-message" data-i18n-key="contact.form.success" class="text-center text-green-500 mt-4 hidden">Thank you! Your message has been sent.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black/50 border-t border-gray-800/50 py-8">
+        <div class="container mx-auto px-6 md:px-12 lg:px-20 text-center text-gray-400">
+            <div class="flex justify-center gap-6 mb-4">
+                <a href="#" class="text-gray-400 hover:text-red-500 transition-colors"><svg fill="currentColor" viewBox="0 0 24 24" class="w-6 h-6"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.85-.07-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664-4.771 4.919-4.919 1.266.058 1.644.07 4.85.07zm0-2.163C8.74 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.74 0 12s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.74 24 12 24s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98C23.986 15.667 24 15.26 24 12s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98C15.667.014 15.26 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"></path></svg></a>
+            </div>
+            <p><span data-i18n-key="footer.copyright" data-i18n-prepend="© 2024 ">Santiago - All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <button id="scroll-to-top" class="fixed bottom-6 right-6 bg-red-600 text-white w-auto h-12 px-4 rounded-full flex items-center justify-center shadow-lg hover:bg-red-700 transition-all duration-300 z-50 opacity-0 scale-90" aria-label="Go to top">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+      <span data-i18n-key="scrollToTop">To Top ↑</span>
+    </button>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- DATA ---
+            const translations = {
+                es: {
+                    nav: { home: "Inicio", about: "Sobre mí", projects: "Proyectos", contact: "Contacto" },
+                    hero: { name: "Hola, soy Santiago", title: "Productor Multimedia", button: "Ver Mi Trabajo" },
+                    skills: { technical: "Habilidades Técnicas", languages: "Idiomas", languageName: "Inglés B2" },
+                    experience: {
+                        title: "Experiencia",
+                        items: [
+                            { title: "Freelancer para RCN y Challenger", description: "Diseño y desarrollo de personajes para una IA conversacional." },
+                            { title: "Grupo de trabajo en Human Way Center", description: "Exposición y presentación de productos innovadores." },
+                            { title: "Experiencia en diseño 3D y contenido digital", description: "Creación de modelos, animaciones y contenido para diversas plataformas digitales." }
+                        ]
+                    },
+                    education: {
+                        title: "Educación",
+                        items: [
+                            { degree: "Bachillerato", year: "2020" },
+                            { degree: "Ingeniería Multimedia (3 semestres, UNAD)", year: "Cursado" },
+                            { degree: "Inglés B2 (Colsubsidio)", year: "2023" },
+                            { degree: "Tecnólogo en Producción en Multimedia (SENA)", year: "Actualmente" }
+                        ]
+                    },
+                    strengths: { title: "Fortalezas Personales", items: ["Creativo", "Amigable", "Adaptable", "Autodidacta"] },
+                    projects: {
+                        title: "Proyectos", category: "Categoría",
+                        categories: { all: "Todos", design: "Diseño", '3d': "3D", photography: "Fotografía", production: "Producción y Post-producción" }
+                    },
+                    contact: {
+                        title: "Me encantaría saber de ti.", subtitle: "Pongámonos en contacto.", email: "santiago.creativo.dev@gmail.com",
+                        form: { name: "Tu Nombre", email: "Tu Email", message: "Tu Mensaje", submit: "Enviar", success: "¡Gracias! Tu mensaje ha sido enviado." }
+                    },
+                    footer: { copyright: "Santiago - Todos los derechos reservados." },
+                    scrollToTop: "Subir ↑", toggleLanguage: "Switch to English"
+                },
+                en: {
+                    nav: { home: "Home", about: "About", projects: "Projects", contact: "Contact" },
+                    hero: { name: "Hi, I'm Santiago", title: "Multimedia Producer", button: "View My Work" },
+                    skills: { technical: "Technical Skills", languages: "Languages", languageName: "English B2" },
+                    experience: {
+                        title: "Experience",
+                        items: [
+                            { title: "Freelancer for RCN & Challenger", description: "Design and development of characters for a conversational AI." },
+                            { title: "Workgroup at Human Way Center", description: "Exhibition and presentation of innovative products." },
+                            { title: "Experience in 3D design and digital content", description: "Creation of models, animations, and content for various digital platforms." }
+                        ]
+                    },
+                    education: {
+                        title: "Education",
+                        items: [
+                            { degree: "High School Diploma", year: "2020" },
+                            { degree: "Multimedia Engineering (3 semesters, UNAD)", year: "Completed" },
+                            { degree: "English B2 (Colsubsidio)", year: "2023" },
+                            { degree: "Technologist in Multimedia Production (SENA)", year: "Currently" }
+                        ]
+                    },
+                    strengths: { title: "Personal Strengths", items: ["Creative", "Friendly", "Adaptable", "Self-taught"] },
+                    projects: {
+                        title: "Projects", category: "Category",
+                        categories: { all: "All", design: "Design", '3d': "3D", photography: "Photography", production: "Production & Post-production" }
+                    },
+                    contact: {
+                        title: "I would love to hear from you.", subtitle: "Feel free to reach out.", email: "santiago.creativo.dev@gmail.com",
+                        form: { name: "Your Name", email: "Your Email", message: "Your Message", submit: "Send", success: "Thank you! Your message has been sent." }
+                    },
+                    footer: { copyright: "Santiago - All rights reserved." },
+                    scrollToTop: "To Top ↑", toggleLanguage: "Cambiar a Español"
+                }
+            };
+            
+            const projectsData = [
+                // Sección 3D: archivos en la carpeta assets en el orden solicitado
+                { title: 'RCN', category: '3D', mediaSrc: 'assets/rcn.jpg' },
+                { title: 'Video 1', category: '3D', mediaSrc: 'assets/vid1.mp4' },
+                { title: 'Video 2', category: '3D', mediaSrc: 'assets/vid2.mp4' },
+                { title: 'Human Way', category: '3D', mediaSrc: 'assets/humanway.png' },
+                { title: 'Product 1', category: '3D', mediaSrc: 'assets/product 1.png' },
+                { title: 'Product 2', category: '3D', mediaSrc: 'assets/product 2.png' },
+                { title: 'Video Human Way', category: '3D', mediaSrc: 'assets/Video%20human%20way.mp4' },
+
+                // Sección Fotografía (orden solicitado)
+                { title: 'Cam 1', category: 'Photography', mediaSrc: 'assets/cam1.jpg' },
+                { title: 'Cam 2', category: 'Photography', mediaSrc: 'assets/cam2.jpg' },
+                { title: 'Poster', category: 'Photography', mediaSrc: 'assets/poster.jpg' },
+                { title: 'Sukuna 1', category: 'Photography', mediaSrc: 'assets/sukuna1.jpg' },
+                { title: 'Sukuna 2', category: 'Photography', mediaSrc: 'assets/sukuna2.jpg' },
+                { title: 'Foto Johan', category: 'Photography', mediaSrc: 'assets/fotojohan.jpg' },
+                { title: 'Johan 2', category: 'Photography', mediaSrc: 'assets/johan2.jpg' },
+
+                // Sección Producción y Post-producción
+                { title: 'Final Video', category: 'Production', mediaSrc: 'assets/finalvideo.mp4' },
+                { title: 'SJ', category: 'Production', mediaSrc: 'assets/sj.jpg' },
+                { title: 'Vaso', category: 'Production', mediaSrc: 'assets/vaso.mp4' },
+
+                // Sección Diseño
+                { title: 'Character', category: 'Design', mediaSrc: 'assets/charac.png' },
+            ];
+
+            let currentLang = 'es';
+
+            // --- DOM ELEMENTS ---
+            const header = document.querySelector('header');
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuOpenIcon = document.getElementById('menu-open-icon');
+            const menuCloseIcon = document.getElementById('menu-close-icon');
+            const scrollToTopBtn = document.getElementById('scroll-to-top');
+            const contactForm = document.getElementById('contact-form');
+            const successMessage = document.getElementById('form-success-message');
+            const experienceTimeline = document.getElementById('experience-timeline');
+            const educationList = document.getElementById('education-list');
+            const strengthsList = document.getElementById('strengths-list');
+            const projectGrid = document.getElementById('project-grid');
+            const projectFilters = document.getElementById('project-filters');
+
+            // --- FUNCTIONS ---
+            
+            // Language and Content Update
+            const getValueFromKey = (obj, key) => key.split('.').reduce((o, i) => (o ? o[i] : undefined), obj);
+
+            const updateContent = (lang) => {
+                // Update text elements
+                document.querySelectorAll('[data-i18n-key]').forEach(el => {
+                    const key = el.dataset.i18nKey;
+                    const value = getValueFromKey(translations[lang], key);
+                    if (value) {
+                        const targetAttr = el.dataset.i18nTarget || 'textContent';
+                        const prepend = el.dataset.i18nPrepend || '';
+                        if (targetAttr.startsWith('href:')) {
+                            el.href = targetAttr.substring(5) + value;
+                        } else {
+                            el[targetAttr] = prepend + value;
+                        }
+                    }
+                });
+
+                // Update dynamic content
+                renderExperience(lang);
+                renderEducation(lang);
+                renderStrengths(lang);
+                renderProjects(lang);
+                
+                // Update language toggle buttons
+                document.getElementById('lang-toggle-desktop').textContent = lang === 'es' ? 'EN' : 'ES';
+            };
+
+            const renderExperience = (lang) => {
+                const items = translations[lang].experience.items;
+                experienceTimeline.innerHTML = `
+                    <div class="absolute left-1/2 -translate-x-1/2 h-full w-0.5 bg-gray-700/50"></div>
+                    ${items.map((exp, index) => `
+                        <div class="relative mb-12 animated-section">
+                            <div class="absolute left-1/2 -translate-x-1/2 -translate-y-1 mt-1.5 w-4 h-4 bg-red-600 rounded-full border-2 border-black ring-4 ring-red-600/50"></div>
+                            <div class="w-full flex ${index % 2 === 0 ? 'justify-start' : 'justify-end'}">
+                                <div class="w-1/2 px-4">
+                                    <div class="bg-gray-900/50 backdrop-blur-sm p-6 rounded-lg shadow-lg border border-gray-800/50 ${index % 2 === 0 ? 'text-right' : 'text-left'}">
+                                        <h3 class="font-bold text-xl text-white">${exp.title}</h3>
+                                        <p class="text-gray-400 mt-2">${exp.description}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`).join('')}`;
+            };
+            
+            const renderEducation = (lang) => {
+                const items = translations[lang].education.items;
+                educationList.innerHTML = items.map(edu => `
+                    <div class="mb-8 relative">
+                        <div class="absolute -left-[34px] top-1 w-4 h-4 bg-red-600 rounded-full border-2 border-black"></div>
+                        <p class="text-gray-400 text-sm">${edu.year}</p>
+                        <h3 class="font-semibold text-lg text-white">${edu.degree}</h3>
+                    </div>`).join('');
+            };
+
+            const renderStrengths = (lang) => {
+                const items = translations[lang].strengths.items;
+                strengthsList.innerHTML = items.map(strength => `
+                    <div class="bg-gray-800/50 border border-red-600/50 text-gray-200 py-2 px-5 rounded-full text-md font-medium cursor-default transition-all duration-300 hover:bg-red-600/50 hover:border-red-600 hover:scale-105">
+                        ${strength}
+                    </div>`).join('');
+            };
+            
+            const renderProjects = (lang) => {
+                const categoryText = translations[lang].projects.category;
+                projectGrid.innerHTML = projectsData.map(project => {
+                    const src = project.mediaSrc || project.video || project.img || '';
+                    if (!src) return '';
+                    const isVideo = /\.(mp4|webm|ogg)$/i.test(src);
+                    // Detectar logo Human Way (por nombre de archivo o título)
+                    const isLogo = /humanway|human way/i.test(src) || /humanway|human way/i.test(project.title);
+
+                    const mediaHtml = isVideo
+                        ? `<video controls playsinline class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"${project.poster ? ` poster="${project.poster}"` : ''} aria-label="${project.title} video">
+                                <source src="${src}" type="video/mp4">
+                                Your browser does not support the video tag.
+                           </video>`
+                        : `<div class="${isLogo ? 'flex items-center justify-center bg-transparent p-4' : ''}">
+                              <img src="${src}" alt="${project.title}" class="${isLogo ? 'w-full h-full object-contain' : 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-110'}" />
+                           </div>`;
+
+                    // Nota: overlay y leyenda hover removidos para no bloquear interacción con video
+                    return `
+                    <div class="project-card animated-section group relative overflow-hidden rounded-lg shadow-lg cursor-pointer" data-category="${project.category}">
+                        ${mediaHtml}
+                    </div>`;
+                }).join('');
+            };
+
+            const toggleLanguage = () => {
+                currentLang = currentLang === 'es' ? 'en' : 'es';
+                document.documentElement.lang = currentLang;
+                updateContent(currentLang);
+                observeAnimatedSections(); // Re-observe new dynamic elements
+            };
+
+            // Scroll-based animations
+            const observeAnimatedSections = () => {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            
+                            // Animate skill bars
+                            const skillBars = entry.target.querySelectorAll('.skill-bar-inner');
+                            skillBars.forEach(skillBar => {
+                                if (skillBar instanceof HTMLElement) {
+                                    skillBar.style.width = `${skillBar.dataset.level}%`;
+                                }
+                            });
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                document.querySelectorAll('.animated-section').forEach(section => {
+                    observer.observe(section);
+                });
+            };
+
+            // Event Handlers
+            const handleScroll = () => {
+                // Header style
+                if (window.scrollY > 20) {
+                    header.classList.add('bg-black/80', 'backdrop-blur-sm');
+                } else {
+                    header.classList.remove('bg-black/80', 'backdrop-blur-sm');
+                }
+                // Scroll-to-top button visibility
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.classList.remove('opacity-0', 'scale-90');
+                } else {
+                    scrollToTopBtn.classList.add('opacity-0', 'scale-90');
+                }
+            };
+
+            const handleNavClick = (e) => {
+                const target = e.target.closest('a[href^="#"]');
+                if (target) {
+                    e.preventDefault();
+                    const targetId = target.getAttribute('href');
+                    document.querySelector(targetId)?.scrollIntoView({ behavior: 'smooth' });
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                       toggleMobileMenu();
+                    }
+                }
+            };
+            
+            const toggleMobileMenu = () => {
+                mobileMenu.classList.toggle('hidden');
+                menuOpenIcon.classList.toggle('hidden');
+                menuCloseIcon.classList.toggle('hidden');
+            };
+            
+            const handleProjectFilter = (e) => {
+                const button = e.target.closest('.filter-btn');
+                if (!button) return;
+                
+                const filter = button.dataset.filter;
+
+                // Update button styles
+                projectFilters.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('bg-red-600', 'text-white');
+                    btn.classList.add('bg-gray-800', 'text-gray-300', 'hover:bg-gray-700');
+                });
+                button.classList.add('bg-red-600', 'text-white');
+                button.classList.remove('bg-gray-800', 'text-gray-300', 'hover:bg-gray-700');
+                
+                // Filter project cards
+                projectGrid.querySelectorAll('.project-card').forEach(card => {
+                    if (filter === 'All' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            };
+
+            // --- EVENT LISTENERS ---
+            window.addEventListener('scroll', handleScroll);
+            scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            document.body.addEventListener('click', handleNavClick);
+            mobileMenuToggle.addEventListener('click', toggleMobileMenu);
+            projectFilters.addEventListener('click', handleProjectFilter);
+            
+            document.getElementById('lang-toggle-desktop').addEventListener('click', toggleLanguage);
+            document.getElementById('lang-toggle-mobile').addEventListener('click', () => {
+                toggleLanguage();
+                toggleMobileMenu();
+            });
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                console.log('Form submitted');
+                successMessage.classList.remove('hidden');
+                contactForm.reset();
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                }, 5000);
+            });
+            
+            // --- INITIALIZATION ---
+            updateContent(currentLang);
+            observeAnimatedSections();
+        });
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
